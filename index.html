@@ -15,38 +15,53 @@
 
          <input class="search-bar" type="text" placeholder="Search" aria-label="Search">
          
+         <div class="list-cards"></div>
          <div class="empty-state">
-            <span class="empty-icon" aria-hidden="true"> 📝 </span>
+            <span class="empty-icon" aria-hidden="true"> &#128221; </span>
             <p> Lists will appear here </p>
          </div>
 
-         <button type="button" class="add-button" aria-label="New List"> + </button>
+         <button type="button" class="add-button" aria-label="New List"> &#65291; </button>
 
       </main>
+
+
       <main id="list-screen" hidden>
-         <button type="button" class="back-button" aria-label="Back"> ⬅️ </button>
+         <button type="button" class="back-button" aria-label="Back"> &larr; </button>
          <input class="list-title" type="text" placeholder="Title" aria-label="List title">
          <button type="button" class="section-toggle" aria-expanded="true">
-            <span> Unchecked </span>
-            <span class="arrow" aria-hidden="true"> ⬇️ </span>
+            <span> Unchecked (<span id="unchecked-count">0</span>)</span>
+            <span class="arrow" aria-hidden="true"> &#9662; </span>
          </button>
 
          <div class="section-body">
             <ul class="task-list"></ul>
-            <button type="button" class="add-task" aria-label="Add task"> + </button>
+            <button type="button" class="add-task" aria-label="Add task"> &#65291 </button>
+         </div>
+
+         <div class="checked-section" hidden>
+            <button type="button" class="section-toggle checked-toggle" aria-expanded="true">
+               <span> Checked (<span id="checked-count"> 0 </span>)</span>
+               <span class="arrow" aria-hidden="true"> &#9662; </span>
+            </button>
+            <ul class="task-list checked-list"></ul>
          </div>
 
       </main>
 
       <template id="task-template">
          <li class="task">
-            <span class="handle" aria-hidden="true"> = </span>
+            <span class="handle" aria-hidden="true"> &#9776; </span>
             <input type="checkbox" aria-label="Done">
             <input type="text" class="task-text" aria-label="Task">
-            <button type="button" class="delete-task" aria-label="Delete task"> X </button>
+            <button type="button" class="delete-task" aria-label="Delete task"> &#10005; </button>
          </li>
       </template>
 
+
+
+
+      <script src="Sortable.min.js"></script>
       <script src="app.js"></script>
    </body>
 </html>

@@ -27,14 +27,15 @@ main:not([hidden]) {
    /* flex: 0.05;  */
    padding: 0.75rem;
    font-size: 1rem; /* Prevents iOS Safari from auto-zooming on focus */
-   border: 1px solid #ffffff;
+   border: 1px solid #f5f2f2;
    border-radius: 20px;
    padding-left: 1rem;
    width: 100%;
+   color: black;
 }
 
 .add-button {
-   padding: 0.75rem 1.25rem;
+   padding: 0;
    font-size: 1.75rem;
    font-weight: 600;
    background-color: #6d5a5a;
@@ -48,7 +49,8 @@ main:not([hidden]) {
    cursor: pointer;
    bottom: calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-bottom));
    right: calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-bottom));
-
+   display: grid;
+   place-items: center;
 }
 
 .empty-state {
@@ -71,13 +73,11 @@ main:not([hidden]) {
 
 
 
-
-
-
 /* LIST SCREEN STYLES */
 
 button, input {
    font-family: inherit;
+   color: white;
 }
 
 .back-button,
@@ -86,7 +86,7 @@ button, input {
 .delete-task {
    background: none;
    border: none;
-   color: inherit;
+   color: white;
    font-size: 1.25rem;
    cursor: pointer;
 }
@@ -100,7 +100,7 @@ button, input {
 .task-text {
    background: none;
    border: none;
-   color: inherit;
+   color: white;
 }
 
 .list-title {
@@ -115,6 +115,7 @@ button, input {
    justify-content: space-between;
    width: 100%;
    padding: 1rem 0;
+   
 }
 
 .section-toggle[aria-expanded="false"] .arrow {
@@ -154,4 +155,80 @@ button, input {
 .add-task {
    margin-left: 2rem;
    padding: 0.5rem 1rem;
+}
+
+.handle {
+   color: white;
+   cursor: grab;
+   user-select: none;
+   touch-action: none;
+}
+
+.checked-list .handle {
+   visibility: hidden;
+}
+
+.checked-list .task-text {
+   text-decoration: line-through;
+   opacity: 0.6;
+}
+
+
+/* LIST CARDS STYLES */
+
+.empty-state[hidden] {
+   display: none;
+}
+
+.list-cards {
+   display: flex;
+   flex-direction: column;
+   gap: 0.75rem;
+   margin-top: 1rem;
+   padding-bottom: 5rem;
+   background-color: transparent;
+}
+
+.list-cards button{
+   padding: 1rem;
+   text-align: left;
+   font-size: 1rem;
+   color: rgb(252, 252, 252);
+   background: #131010;
+   border: none;
+   border-radius: 12px;
+   cursor: pointer;
+}
+
+.card-row {
+   display: fles;
+   align-items: center;
+   gap: 0 0.5rem;
+}
+
+.card-row button:first-child {
+   flex: 1;
+   min-width: 0;
+}
+
+.list-cards .delete-list {
+   padding: 0.5rem;
+   font-size: 1.5rem;
+   background: none;
+   border: none;
+   cursor: pointer;
+}
+
+.list-cards > div {
+   display: flex;
+   align-items: center;
+   width: 100%;
+   gap: 0.5rem;
+   /* padding: 0 0 0 0.5rem; */
+}
+.list-cards > div button:first-child {
+   flex: 1;
+}
+.list-cards > div button:last-child {
+   padding-right: 0;
 }
